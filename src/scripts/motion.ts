@@ -29,16 +29,17 @@ function init() {
       if (!desk && !mob) return;
       const cleanups: Array<() => void> = [];
 
-      // Smooth scroll: buttery inertia on desktop, light smoothing on touch; data-speed parallax on desktop only
-      ScrollSmoother.create({
-        wrapper: '#smooth-wrapper',
-        content: '#smooth-content',
-        smooth: 0.8,
-        smoothTouch: 0.12,
-        ease: 'expo.out',
-        effects: desk,
-        normalizeScroll: true,
-      });
+      // Smooth scroll and data-speed parallax on desktop only; phones and tablets keep native scrolling
+      if (desk) {
+        ScrollSmoother.create({
+          wrapper: '#smooth-wrapper',
+          content: '#smooth-content',
+          smooth: 0.8,
+          ease: 'expo.out',
+          effects: true,
+          normalizeScroll: true,
+        });
+      }
 
       // Page progress line
       gsap.to('.progress', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.5 } });

@@ -525,3 +525,62 @@ footer a{color:#CFCEC7;text-decoration:none;display:inline-flex;align-items:cent
   .pkt{animation:pkt 2.4s ease-in-out infinite}
   .pkt.p2{animation-delay:.8s}.pkt.p3{animation-delay:1.6s}
 }
+
+/* ---------- phones and tablets ---------- */
+@media (max-width:959px){html{scroll-padding-top:72px}}
+@media (max-width:959px) and (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media (max-width:720px){
+  /* chrome */
+  .nav{padding-block:10px}
+  .nav .cta{white-space:nowrap;margin-left:0}
+  .mobile-menu{max-height:calc(100svh - 64px);overflow-y:auto}
+  /* tighter section rhythm */
+  .hero{padding:96px 0 40px}
+  .hero-grid{gap:36px}
+  .hero-copy{gap:22px}
+  .hero h1{font-size:clamp(40px,13vw,72px)}
+  .hero-actions{display:grid;grid-template-columns:1fr 1fr}
+  .hero-actions .btn{justify-content:center;padding:0 16px}
+  .hero-actions .btn-primary{grid-column:1/-1}
+  .about,.impact,.freelance,.stack{padding-block:72px}
+  .about-grid,.fl-grid{gap:36px}
+  .exp{padding:56px 0 72px}
+  .exp-list{margin-top:40px;gap:48px}
+  .impact-rule{margin:28px 0}
+  .impact-legend{margin:0 0 24px}
+  .work-track{padding-block:72px;gap:20px}
+  .bgroups{margin-top:36px}
+  .bgroup{padding:18px}
+  .contact{padding:80px 0 32px}
+  .contact .inner{gap:24px}
+  .giant{padding:16px 0 8px}
+  /* quick facts: as tall as its content, not a poster */
+  .portrait{aspect-ratio:auto;max-width:none;gap:28px}
+  .portrait .mono-big{font-size:88px}
+  .portrait .ring{width:42%;right:-10%}
+  .portrait .ring.r2{width:56%;right:-18%}
+  .portrait dl{grid-template-columns:1fr 1fr;gap:18px 16px}
+  /* readable small text */
+  .badge,.icard .kicker,.icard-head .idx,.vs,.clink .tx b{font-size:12px}
+  .todo{font-size:max(.82em,12px)}
+  .kv{font-size:14px}
+  .feats{font-size:15px}
+  .note{font-size:13px}
+  /* project cards */
+  .panel{border-radius:24px}
+  .viz{min-height:220px}
+  .viz-lp{aspect-ratio:4/3}
+  /* the workflow keeps a legible size; swipe sideways to follow it */
+  .n8n-viz{justify-content:flex-start;overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:44px}
+  .n8n{flex:none;width:660px;max-width:none;max-height:none}
+  .flowsvg text{font-size:13.5px}
+  /* contact */
+  .contact .otw-status{font-size:12px;line-height:1.6;border-radius:18px;text-wrap:balance}
+  .cpanel{padding:18px}
+  .clink{padding:12px;gap:12px}
+  .clink .tx span{font-size:clamp(12.5px,3.3vw,15px)}
+  .clink .go{display:none}
+  .cform .btn{width:100%;justify-content:center}
+  .focus-tile{padding:10px 14px}
+}
+@media (max-width:359px){.brand b{display:none}}
