@@ -1,0 +1,1761 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "title": "Portfolio content",
+  "additionalProperties": false,
+  "required": [
+    "hero",
+    "about",
+    "experience",
+    "impact",
+    "work",
+    "freelance",
+    "stack",
+    "education",
+    "contact",
+    "site",
+    "nav",
+    "theme",
+    "sections"
+  ],
+  "properties": {
+    "hero": {
+      "type": "object",
+      "title": "Hero",
+      "additionalProperties": false,
+      "required": [
+        "prompt",
+        "lines",
+        "intro",
+        "button",
+        "terminal",
+        "cards"
+      ],
+      "properties": {
+        "prompt": {
+          "type": "string",
+          "title": "Line above the headline",
+          "maxLength": 200
+        },
+        "lines": {
+          "type": "array",
+          "title": "Headline lines",
+          "x-item": "Line",
+          "maxItems": 4,
+          "items": {
+            "type": "string",
+            "title": "Line",
+            "maxLength": 200,
+            "minLength": 1,
+            "description": "Put *stars* around words to show them in the accent style."
+          },
+          "minItems": 1
+        },
+        "intro": {
+          "type": "string",
+          "title": "Introduction",
+          "maxLength": 1200,
+          "x-widget": "textarea"
+        },
+        "button": {
+          "type": "string",
+          "title": "Main button text",
+          "maxLength": 200,
+          "minLength": 1
+        },
+        "terminal": {
+          "type": "object",
+          "title": "Terminal card",
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "command",
+            "steps",
+            "result"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "title": "Window title",
+              "maxLength": 200
+            },
+            "command": {
+              "type": "string",
+              "title": "Command",
+              "maxLength": 200
+            },
+            "steps": {
+              "type": "array",
+              "title": "Steps",
+              "x-item": "Step",
+              "maxItems": 6,
+              "items": {
+                "type": "string",
+                "title": "Step",
+                "maxLength": 200,
+                "minLength": 1
+              }
+            },
+            "result": {
+              "type": "string",
+              "title": "Last line",
+              "maxLength": 200
+            }
+          }
+        },
+        "cards": {
+          "type": "object",
+          "title": "Floating cards (desktop only)",
+          "additionalProperties": false,
+          "required": [
+            "voiceLabel",
+            "voiceText",
+            "chatLabel",
+            "chatText",
+            "flowLabel",
+            "flowText"
+          ],
+          "properties": {
+            "voiceLabel": {
+              "type": "string",
+              "title": "Voice card label",
+              "maxLength": 200
+            },
+            "voiceText": {
+              "type": "string",
+              "title": "Voice card text",
+              "maxLength": 200
+            },
+            "chatLabel": {
+              "type": "string",
+              "title": "Chatbot card label",
+              "maxLength": 200
+            },
+            "chatText": {
+              "type": "string",
+              "title": "Chatbot card text",
+              "maxLength": 200
+            },
+            "flowLabel": {
+              "type": "string",
+              "title": "Workflow bar label",
+              "maxLength": 200
+            },
+            "flowText": {
+              "type": "string",
+              "title": "Workflow bar text",
+              "maxLength": 200
+            }
+          }
+        }
+      }
+    },
+    "about": {
+      "type": "object",
+      "title": "About",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "text",
+        "status",
+        "roles",
+        "options",
+        "facts"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "title": "Small label above the heading",
+          "maxLength": 200
+        },
+        "text": {
+          "type": "string",
+          "title": "About text",
+          "maxLength": 1200,
+          "x-widget": "textarea",
+          "minLength": 1,
+          "description": "Put *stars* around words to show them in the accent style."
+        },
+        "status": {
+          "type": "string",
+          "title": "Availability badge",
+          "maxLength": 200,
+          "description": "Leave empty to hide it."
+        },
+        "roles": {
+          "type": "array",
+          "title": "Roles you are open to",
+          "x-item": "Role",
+          "maxItems": 40,
+          "items": {
+            "type": "string",
+            "title": "Role",
+            "maxLength": 200,
+            "minLength": 1
+          }
+        },
+        "options": {
+          "type": "array",
+          "title": "Availability options",
+          "x-item": "Option",
+          "maxItems": 40,
+          "items": {
+            "type": "object",
+            "title": "Option",
+            "additionalProperties": false,
+            "required": [
+              "text",
+              "icon"
+            ],
+            "properties": {
+              "text": {
+                "type": "string",
+                "title": "Text",
+                "maxLength": 200,
+                "minLength": 1
+              },
+              "icon": {
+                "type": "string",
+                "title": "Icon",
+                "enum": [
+                  "home",
+                  "relocate",
+                  "globe"
+                ],
+                "x-labels": [
+                  "Home",
+                  "Arrows",
+                  "Globe"
+                ]
+              }
+            }
+          }
+        },
+        "facts": {
+          "type": "array",
+          "title": "Quick facts",
+          "x-item": "Fact",
+          "maxItems": 40,
+          "items": {
+            "type": "object",
+            "title": "Fact",
+            "additionalProperties": false,
+            "required": [
+              "label",
+              "value",
+              "live"
+            ],
+            "properties": {
+              "label": {
+                "type": "string",
+                "title": "Label",
+                "maxLength": 200,
+                "minLength": 1
+              },
+              "value": {
+                "type": "string",
+                "title": "Value",
+                "maxLength": 200,
+                "minLength": 1
+              },
+              "live": {
+                "type": "boolean",
+                "title": "Highlight with a pulsing dot"
+              }
+            }
+          }
+        }
+      }
+    },
+    "experience": {
+      "type": "object",
+      "title": "Experience",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "heading",
+        "watermark",
+        "jobs"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "title": "Small label above the heading",
+          "maxLength": 200
+        },
+        "heading": {
+          "type": "string",
+          "title": "Heading",
+          "maxLength": 200,
+          "minLength": 1,
+          "description": "Put *stars* around words to show them in the accent style."
+        },
+        "watermark": {
+          "type": "string",
+          "title": "Large outline text behind the heading",
+          "maxLength": 200
+        },
+        "jobs": {
+          "type": "array",
+          "title": "Jobs",
+          "x-item": "Job",
+          "maxItems": 40,
+          "items": {
+            "type": "object",
+            "title": "Job",
+            "additionalProperties": false,
+            "required": [
+              "role",
+              "company",
+              "dates",
+              "current",
+              "points"
+            ],
+            "properties": {
+              "role": {
+                "type": "string",
+                "title": "Role",
+                "maxLength": 200,
+                "minLength": 1
+              },
+              "company": {
+                "type": "string",
+                "title": "Company",
+                "maxLength": 200
+              },
+              "dates": {
+                "type": "string",
+                "title": "Dates",
+                "maxLength": 200,
+                "description": "Leave empty to hide."
+              },
+              "current": {
+                "type": "boolean",
+                "title": "This is my current job"
+              },
+              "points": {
+                "type": "array",
+                "title": "What you did",
+                "x-item": "Point",
+                "maxItems": 40,
+                "items": {
+                  "type": "string",
+                  "title": "Point",
+                  "maxLength": 1200,
+                  "x-widget": "textarea",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "impact": {
+      "type": "object",
+      "title": "Impact",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "heading",
+        "cards",
+        "badges"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "title": "Small label above the heading",
+          "maxLength": 200
+        },
+        "heading": {
+          "type": "string",
+          "title": "Heading",
+          "maxLength": 200,
+          "minLength": 1,
+          "description": "Put *stars* around words to show them in the accent style."
+        },
+        "cards": {
+          "type": "array",
+          "title": "Result cards",
+          "x-item": "Card",
+          "maxItems": 40,
+          "items": {
+            "type": "object",
+            "title": "Card",
+            "additionalProperties": false,
+            "required": [
+              "title",
+              "value",
+              "suffix",
+              "label",
+              "badge",
+              "comparison",
+              "metrics",
+              "features",
+              "note"
+            ],
+            "properties": {
+              "title": {
+                "type": "string",
+                "title": "Title",
+                "maxLength": 200,
+                "minLength": 1
+              },
+              "value": {
+                "type": "string",
+                "title": "Main number or word",
+                "maxLength": 200,
+                "minLength": 1,
+                "description": "Whole numbers count up when the card appears."
+              },
+              "suffix": {
+                "type": "string",
+                "title": "Smaller text after it",
+                "maxLength": 200
+              },
+              "label": {
+                "type": "string",
+                "title": "What the number means",
+                "maxLength": 200
+              },
+              "badge": {
+                "type": "string",
+                "title": "Badge",
+                "enum": [
+                  "none",
+                  "approx",
+                  "target",
+                  "client"
+                ],
+                "x-labels": [
+                  "No badge",
+                  "Approximate",
+                  "Target",
+                  "Client outcome"
+                ]
+              },
+              "comparison": {
+                "type": "object",
+                "title": "Comparison bars",
+                "additionalProperties": false,
+                "required": [
+                  "leftLabel",
+                  "leftValue",
+                  "leftPercent",
+                  "rightLabel",
+                  "rightValue",
+                  "description"
+                ],
+                "properties": {
+                  "leftLabel": {
+                    "type": "string",
+                    "title": "First label",
+                    "maxLength": 200
+                  },
+                  "leftValue": {
+                    "type": "string",
+                    "title": "First value",
+                    "maxLength": 200
+                  },
+                  "leftPercent": {
+                    "type": "number",
+                    "title": "First bar length (% of the second bar)",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "rightLabel": {
+                    "type": "string",
+                    "title": "Second label",
+                    "maxLength": 200
+                  },
+                  "rightValue": {
+                    "type": "string",
+                    "title": "Second value",
+                    "maxLength": 200
+                  },
+                  "description": {
+                    "type": "string",
+                    "title": "Description for screen readers",
+                    "maxLength": 1200,
+                    "x-widget": "textarea"
+                  }
+                },
+                "description": "Leave both labels empty to hide the bars."
+              },
+              "metrics": {
+                "type": "array",
+                "title": "Extra figures",
+                "x-item": "Figure",
+                "maxItems": 40,
+                "items": {
+                  "type": "object",
+                  "title": "Figure",
+                  "additionalProperties": false,
+                  "required": [
+                    "label",
+                    "value",
+                    "badge"
+                  ],
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "title": "Label",
+                      "maxLength": 200,
+                      "minLength": 1
+                    },
+                    "value": {
+                      "type": "string",
+                      "title": "Value",
+                      "maxLength": 200,
+                      "minLength": 1
+                    },
+                    "badge": {
+                      "type": "string",
+                      "title": "Badge",
+                      "enum": [
+                        "none",
+                        "approx",
+                        "target",
+                        "client"
+                      ],
+                      "x-labels": [
+                        "No badge",
+                        "Approximate",
+                        "Target",
+                        "Client outcome"
+                      ]
+                    }
+                  }
+                }
+              },
+              "features": {
+                "type": "array",
+                "title": "Points",
+                "x-item": "Point",
+                "maxItems": 40,
+                "items": {
+                  "type": "string",
+                  "title": "Point",
+                  "maxLength": 200,
+                  "minLength": 1
+                }
+              },
+              "note": {
+                "type": "string",
+                "title": "Note at the bottom",
+                "maxLength": 1200,
+                "x-widget": "textarea"
+              }
+            }
+          }
+        },
+        "badges": {
+          "type": "object",
+          "title": "Badge wording",
+          "additionalProperties": false,
+          "required": [
+            "approx",
+            "approxMeaning",
+            "target",
+            "targetMeaning",
+            "client",
+            "clientMeaning"
+          ],
+          "properties": {
+            "approx": {
+              "type": "string",
+              "title": "Approximate badge",
+              "maxLength": 200,
+              "minLength": 1
+            },
+            "approxMeaning": {
+              "type": "string",
+              "title": "Its meaning",
+              "maxLength": 200
+            },
+            "target": {
+              "type": "string",
+              "title": "Target badge",
+              "maxLength": 200,
+              "minLength": 1
+            },
+            "targetMeaning": {
+              "type": "string",
+              "title": "Its meaning",
+              "maxLength": 200
+            },
+            "client": {
+              "type": "string",
+              "title": "Client outcome badge",
+              "maxLength": 200,
+              "minLength": 1
+            },
+            "clientMeaning": {
+              "type": "string",
+              "title": "Its meaning",
+              "maxLength": 200
+            }
+          }
+        }
+      }
+    },
+    "work": {
+      "type": "object",
+      "title": "Projects",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "heading",
+        "intro",
+        "projects",
+        "endText"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "title": "Small label above the heading",
+          "maxLength": 200
+        },
+        "heading": {
+          "type": "string",
+          "title": "Heading",
+          "maxLength": 200,
+          "minLength": 1,
+          "description": "Put *stars* around words to show them in the accent style."
+        },
+        "intro": {
+          "type": "string",
+          "title": "Introduction",
+          "maxLength": 1200,
+          "x-widget": "textarea"
+        },
+        "projects": {
+          "type": "array",
+          "title": "Projects",
+          "x-item": "Project",
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "title": "Project",
+            "additionalProperties": false,
+            "required": [
+              "title",
+              "tag",
+              "description",
+              "result",
+              "links",
+              "tags",
+              "visual",
+              "image",
+              "imageAlt",
+              "caption",
+              "status"
+            ],
+            "properties": {
+              "title": {
+                "type": "string",
+                "title": "Title",
+                "maxLength": 200,
+                "minLength": 1
+              },
+              "tag": {
+                "type": "string",
+                "title": "Client or company",
+                "maxLength": 200,
+                "description": "Shown next to the project number."
+              },
+              "description": {
+                "type": "string",
+                "title": "Description",
+                "maxLength": 1200,
+                "x-widget": "textarea"
+              },
+              "result": {
+                "type": "string",
+                "title": "Result",
+                "maxLength": 400
+              },
+              "links": {
+                "type": "array",
+                "title": "Links",
+                "x-item": "Link",
+                "maxItems": 40,
+                "items": {
+                  "type": "object",
+                  "title": "Link",
+                  "additionalProperties": false,
+                  "required": [
+                    "label",
+                    "url"
+                  ],
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "title": "Text",
+                      "maxLength": 200,
+                      "minLength": 1
+                    },
+                    "url": {
+                      "type": "string",
+                      "title": "Link",
+                      "maxLength": 200,
+                      "pattern": "^$|^https://[^\\s\"<>]+$",
+                      "x-error": "Use a full link that starts with https://",
+                      "minLength": 1
+                    }
+                  }
+                }
+              },
+              "tags": {
+                "type": "array",
+                "title": "Tools",
+                "x-item": "Tool",
+                "maxItems": 40,
+                "items": {
+                  "type": "string",
+                  "title": "Tool",
+                  "maxLength": 200,
+                  "minLength": 1
+                }
+              },
+              "visual": {
+                "type": "string",
+                "title": "Picture",
+                "enum": [
+                  "image",
+                  "wave",
+                  "workflow",
+                  "gem",
+                  "migration"
+                ],
+                "x-labels": [
+                  "Uploaded image",
+                  "Voice wave animation",
+                  "Workflow animation",
+                  "Diamond animation",
+                  "Website move animation"
+                ]
+              },
+              "image": {
+                "type": "string",
+                "title": "Image",
+                "maxLength": 200,
+                "pattern": "^$|^/(uploads/[a-z0-9-]+\\.(png|jpg|webp)|assets/[a-z0-9-]+\\.(png|jpg|webp)|og\\.png)$",
+                "x-widget": "image",
+                "x-error": "Upload a PNG, JPG or WebP image",
+                "description": "Used when Picture is set to \"Uploaded image\"."
+              },
+              "imageAlt": {
+                "type": "string",
+                "title": "Image description",
+                "maxLength": 400,
+                "description": "Read aloud to people who cannot see the image."
+              },
+              "caption": {
+                "type": "string",
+                "title": "Small text at the bottom left",
+                "maxLength": 200
+              },
+              "status": {
+                "type": "string",
+                "title": "Status at the top right",
+                "maxLength": 200
+              }
+            }
+          },
+          "minItems": 1
+        },
+        "endText": {
+          "type": "string",
+          "title": "Text after the last project",
+          "maxLength": 200
+        }
+      }
+    },
+    "freelance": {
+      "type": "object",
+      "title": "Freelance",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "heading",
+        "text",
+        "currency",
+        "earned",
+        "earnedLabel",
+        "countriesLabel",
+        "services",
+        "home",
+        "countries",
+        "cities",
+        "mapDescription"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "title": "Small label above the heading",
+          "maxLength": 200
+        },
+        "heading": {
+          "type": "string",
+          "title": "Heading",
+          "maxLength": 200,
+          "minLength": 1,
+          "description": "Put *stars* around words to show them in the accent style."
+        },
+        "text": {
+          "type": "string",
+          "title": "Text",
+          "maxLength": 1200,
+          "x-widget": "textarea"
+        },
+        "currency": {
+          "type": "string",
+          "title": "Currency sign",
+          "maxLength": 4
+        },
+        "earned": {
+          "type": "number",
+          "title": "Amount earned",
+          "minimum": 0,
+          "maximum": 1000000000000
+        },
+        "earnedLabel": {
+          "type": "string",
+          "title": "Text under the amount",
+          "maxLength": 200
+        },
+        "countriesLabel": {
+          "type": "string",
+          "title": "Text under the number of countries",
+          "maxLength": 200,
+          "description": "The number is counted from the countries below plus your home country."
+        },
+        "services": {
+          "type": "array",
+          "title": "Services",
+          "x-item": "Service",
+          "maxItems": 40,
+          "items": {
+            "type": "string",
+            "title": "Service",
+            "maxLength": 200,
+            "minLength": 1
+          }
+        },
+        "home": {
+          "type": "object",
+          "title": "Home country on the map",
+          "additionalProperties": false,
+          "required": [
+            "code",
+            "name",
+            "lat",
+            "lon"
+          ],
+          "properties": {
+            "code": {
+              "type": "string",
+              "title": "Short code",
+              "maxLength": 4,
+              "minLength": 1
+            },
+            "name": {
+              "type": "string",
+              "title": "Name",
+              "maxLength": 200
+            },
+            "lat": {
+              "type": "number",
+              "title": "Latitude",
+              "minimum": -56,
+              "maximum": 82
+            },
+            "lon": {
+              "type": "number",
+              "title": "Longitude",
+              "minimum": -180,
+              "maximum": 180
+            }
+          }
+        },
+        "countries": {
+          "type": "array",
+          "title": "Client countries on the map",
+          "x-item": "Country",
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "title": "Country",
+            "additionalProperties": false,
+            "required": [
+              "code",
+              "name",
+              "lat",
+              "lon",
+              "labelSide"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "title": "Short code",
+                "maxLength": 4,
+                "minLength": 1
+              },
+              "name": {
+                "type": "string",
+                "title": "Name",
+                "maxLength": 200,
+                "minLength": 1
+              },
+              "lat": {
+                "type": "number",
+                "title": "Latitude",
+                "minimum": -56,
+                "maximum": 82
+              },
+              "lon": {
+                "type": "number",
+                "title": "Longitude",
+                "minimum": -180,
+                "maximum": 180
+              },
+              "labelSide": {
+                "type": "string",
+                "title": "Label position",
+                "enum": [
+                  "above",
+                  "left",
+                  "below"
+                ],
+                "x-labels": [
+                  "Above",
+                  "Left",
+                  "Below"
+                ]
+              }
+            }
+          },
+          "description": "Right-click a place in Google Maps to copy its latitude and longitude."
+        },
+        "cities": {
+          "type": "array",
+          "title": "Extra dots near home",
+          "x-item": "City",
+          "maxItems": 40,
+          "items": {
+            "type": "object",
+            "title": "City",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "lat",
+              "lon"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "title": "Name",
+                "maxLength": 200,
+                "minLength": 1
+              },
+              "lat": {
+                "type": "number",
+                "title": "Latitude",
+                "minimum": -56,
+                "maximum": 82
+              },
+              "lon": {
+                "type": "number",
+                "title": "Longitude",
+                "minimum": -180,
+                "maximum": 180
+              }
+            }
+          }
+        },
+        "mapDescription": {
+          "type": "string",
+          "title": "Map description for screen readers",
+          "maxLength": 400
+        }
+      }
+    },
+    "stack": {
+      "type": "object",
+      "title": "Toolkit",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "heading",
+        "groups",
+        "alsoLabel",
+        "also"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "title": "Small label above the heading",
+          "maxLength": 200
+        },
+        "heading": {
+          "type": "string",
+          "title": "Heading",
+          "maxLength": 200,
+          "minLength": 1,
+          "description": "Put *stars* around words to show them in the accent style."
+        },
+        "groups": {
+          "type": "array",
+          "title": "Groups",
+          "x-item": "Group",
+          "maxItems": 40,
+          "items": {
+            "type": "object",
+            "title": "Group",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "tools"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "title": "Name",
+                "maxLength": 200,
+                "minLength": 1
+              },
+              "tools": {
+                "type": "array",
+                "title": "Tools",
+                "x-item": "Tool",
+                "maxItems": 40,
+                "items": {
+                  "type": "object",
+                  "title": "Tool",
+                  "additionalProperties": false,
+                  "required": [
+                    "name",
+                    "icon",
+                    "color"
+                  ],
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "title": "Name",
+                      "maxLength": 200,
+                      "minLength": 1
+                    },
+                    "icon": {
+                      "type": "string",
+                      "title": "Icon",
+                      "enum": [
+                        "none",
+                        "openai",
+                        "anthropic",
+                        "googlegemini",
+                        "huggingface",
+                        "langchain",
+                        "n8n",
+                        "zapier",
+                        "react",
+                        "nextjs",
+                        "nodejs",
+                        "python",
+                        "typescript",
+                        "javascript",
+                        "aws",
+                        "docker",
+                        "github",
+                        "postgresql",
+                        "mongodb"
+                      ],
+                      "x-labels": [
+                        "First letter of the name",
+                        "OpenAI",
+                        "Anthropic",
+                        "Google Gemini",
+                        "Hugging Face",
+                        "LangChain",
+                        "n8n",
+                        "Zapier",
+                        "React",
+                        "Next.js",
+                        "Node.js",
+                        "Python",
+                        "TypeScript",
+                        "JavaScript",
+                        "AWS",
+                        "Docker",
+                        "GitHub",
+                        "PostgreSQL",
+                        "MongoDB"
+                      ]
+                    },
+                    "color": {
+                      "type": "string",
+                      "title": "Icon colour",
+                      "maxLength": 200,
+                      "pattern": "^#[0-9A-Fa-f]{6}$",
+                      "x-widget": "color",
+                      "x-error": "Use a colour like #D7FF3D"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "alsoLabel": {
+          "type": "string",
+          "title": "Label before the extra list",
+          "maxLength": 200
+        },
+        "also": {
+          "type": "array",
+          "title": "Extra skills",
+          "x-item": "Skill",
+          "maxItems": 40,
+          "items": {
+            "type": "string",
+            "title": "Skill",
+            "maxLength": 200,
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "education": {
+      "type": "object",
+      "title": "Education",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "items",
+        "areasTitle",
+        "areas"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "title": "Small label above the heading",
+          "maxLength": 200
+        },
+        "items": {
+          "type": "array",
+          "title": "Education",
+          "x-item": "Entry",
+          "maxItems": 40,
+          "items": {
+            "type": "object",
+            "title": "Entry",
+            "additionalProperties": false,
+            "required": [
+              "degree",
+              "place",
+              "dates",
+              "grade"
+            ],
+            "properties": {
+              "degree": {
+                "type": "string",
+                "title": "Degree",
+                "maxLength": 200,
+                "minLength": 1
+              },
+              "place": {
+                "type": "string",
+                "title": "College",
+                "maxLength": 200
+              },
+              "dates": {
+                "type": "string",
+                "title": "Dates",
+                "maxLength": 200
+              },
+              "grade": {
+                "type": "string",
+                "title": "Grade",
+                "maxLength": 200
+              }
+            }
+          }
+        },
+        "areasTitle": {
+          "type": "string",
+          "title": "Title for technical areas",
+          "maxLength": 200
+        },
+        "areas": {
+          "type": "array",
+          "title": "Technical areas",
+          "x-item": "Area",
+          "maxItems": 40,
+          "items": {
+            "type": "object",
+            "title": "Area",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "icon"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "title": "Name",
+                "maxLength": 200,
+                "minLength": 1
+              },
+              "icon": {
+                "type": "string",
+                "title": "Icon",
+                "enum": [
+                  "chip",
+                  "chat",
+                  "network",
+                  "sparkles",
+                  "code"
+                ],
+                "x-labels": [
+                  "Chip",
+                  "Chat",
+                  "Network",
+                  "Sparkles",
+                  "Code"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "contact": {
+      "type": "object",
+      "title": "Contact",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "heading",
+        "text",
+        "status",
+        "linksTitle",
+        "formTitle",
+        "topics",
+        "messageHint",
+        "button"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "title": "Small label above the heading",
+          "maxLength": 200
+        },
+        "heading": {
+          "type": "string",
+          "title": "Heading",
+          "maxLength": 200,
+          "minLength": 1,
+          "description": "Put *stars* around words to show them in the accent style."
+        },
+        "text": {
+          "type": "string",
+          "title": "Text",
+          "maxLength": 1200,
+          "x-widget": "textarea"
+        },
+        "status": {
+          "type": "string",
+          "title": "Availability badge",
+          "maxLength": 200
+        },
+        "linksTitle": {
+          "type": "string",
+          "title": "Title above your links",
+          "maxLength": 200
+        },
+        "formTitle": {
+          "type": "string",
+          "title": "Title above the form",
+          "maxLength": 200
+        },
+        "topics": {
+          "type": "array",
+          "title": "Topics in the form",
+          "x-item": "Topic",
+          "maxItems": 40,
+          "items": {
+            "type": "string",
+            "title": "Topic",
+            "maxLength": 200,
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "messageHint": {
+          "type": "string",
+          "title": "Hint inside the message box",
+          "maxLength": 200
+        },
+        "button": {
+          "type": "string",
+          "title": "Form button text",
+          "maxLength": 200,
+          "minLength": 1
+        }
+      }
+    },
+    "site": {
+      "type": "object",
+      "title": "Profile",
+      "additionalProperties": false,
+      "required": [
+        "photo",
+        "name",
+        "shortName",
+        "initials",
+        "jobTitle",
+        "city",
+        "countryCode",
+        "email",
+        "github",
+        "linkedin",
+        "resume",
+        "url",
+        "title",
+        "description",
+        "socialTitle",
+        "socialDescription",
+        "socialImage",
+        "knowsAbout"
+      ],
+      "properties": {
+        "photo": {
+          "type": "string",
+          "title": "Profile photo",
+          "maxLength": 200,
+          "pattern": "^$|^/uploads/[a-z0-9-]+\\.(png|jpg|webp)$",
+          "x-widget": "image",
+          "x-round": true,
+          "x-error": "Upload a PNG, JPG or WebP image",
+          "description": "Shown in the About card. Without a photo, your initials are shown.",
+          "x-group": "Profile"
+        },
+        "name": {
+          "type": "string",
+          "title": "Full name",
+          "maxLength": 200,
+          "minLength": 1,
+          "x-group": "Profile"
+        },
+        "shortName": {
+          "type": "string",
+          "title": "Short name in the top bar",
+          "maxLength": 200,
+          "minLength": 1,
+          "x-group": "Profile"
+        },
+        "initials": {
+          "type": "string",
+          "title": "Initials",
+          "maxLength": 3,
+          "minLength": 1,
+          "x-group": "Profile"
+        },
+        "jobTitle": {
+          "type": "string",
+          "title": "Job title",
+          "maxLength": 200,
+          "minLength": 1,
+          "x-group": "Profile"
+        },
+        "city": {
+          "type": "string",
+          "title": "City",
+          "maxLength": 200,
+          "x-group": "Profile"
+        },
+        "countryCode": {
+          "type": "string",
+          "title": "Country code",
+          "maxLength": 2,
+          "x-group": "Profile"
+        },
+        "email": {
+          "type": "string",
+          "title": "Email",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^[^\\s@<>\"]+@[^\\s@<>\"]+\\.[^\\s@<>\"]+$",
+          "x-error": "Enter an email like name@example.com",
+          "x-group": "Contact and links"
+        },
+        "github": {
+          "type": "string",
+          "title": "GitHub link",
+          "maxLength": 200,
+          "pattern": "^$|^https://[^\\s\"<>]+$",
+          "x-error": "Use a full link that starts with https://",
+          "x-group": "Contact and links"
+        },
+        "linkedin": {
+          "type": "string",
+          "title": "LinkedIn link",
+          "maxLength": 200,
+          "pattern": "^$|^https://[^\\s\"<>]+$",
+          "x-error": "Use a full link that starts with https://",
+          "description": "Leave empty to hide it.",
+          "x-group": "Contact and links"
+        },
+        "resume": {
+          "type": "string",
+          "title": "Resume (PDF)",
+          "maxLength": 200,
+          "pattern": "^$|^/uploads/[a-z0-9-]+\\.pdf$",
+          "x-widget": "pdf",
+          "x-error": "Upload a PDF file",
+          "description": "Resume buttons appear on the site once a file is uploaded.",
+          "x-group": "Contact and links"
+        },
+        "url": {
+          "type": "string",
+          "title": "Website address",
+          "maxLength": 200,
+          "pattern": "^$|^https://[^\\s\"<>]+$",
+          "x-error": "Use a full link that starts with https://",
+          "minLength": 1,
+          "x-group": "Contact and links"
+        },
+        "title": {
+          "type": "string",
+          "title": "Browser tab title",
+          "maxLength": 200,
+          "minLength": 1,
+          "x-group": "Google and sharing"
+        },
+        "description": {
+          "type": "string",
+          "title": "Google description",
+          "maxLength": 300,
+          "x-widget": "textarea",
+          "x-group": "Google and sharing"
+        },
+        "socialTitle": {
+          "type": "string",
+          "title": "Title when shared",
+          "maxLength": 200,
+          "x-group": "Google and sharing"
+        },
+        "socialDescription": {
+          "type": "string",
+          "title": "Description when shared",
+          "maxLength": 300,
+          "x-group": "Google and sharing"
+        },
+        "socialImage": {
+          "type": "string",
+          "title": "Image when shared",
+          "maxLength": 200,
+          "pattern": "^$|^/(uploads/[a-z0-9-]+\\.(png|jpg|webp)|assets/[a-z0-9-]+\\.(png|jpg|webp)|og\\.png)$",
+          "x-widget": "image",
+          "x-error": "Upload a PNG, JPG or WebP image",
+          "minLength": 1,
+          "description": "Best size: 1200 x 630.",
+          "x-group": "Google and sharing"
+        },
+        "knowsAbout": {
+          "type": "array",
+          "title": "Skills for search engines",
+          "x-item": "Skill",
+          "maxItems": 40,
+          "items": {
+            "type": "string",
+            "title": "Skill",
+            "maxLength": 200,
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "nav": {
+      "type": "object",
+      "title": "Menu",
+      "additionalProperties": false,
+      "required": [
+        "items",
+        "button"
+      ],
+      "properties": {
+        "items": {
+          "type": "array",
+          "title": "Menu links",
+          "x-item": "Link",
+          "maxItems": 7,
+          "items": {
+            "type": "object",
+            "title": "Link",
+            "additionalProperties": false,
+            "required": [
+              "section",
+              "label"
+            ],
+            "properties": {
+              "section": {
+                "type": "string",
+                "title": "Goes to",
+                "enum": [
+                  "about",
+                  "experience",
+                  "impact",
+                  "work",
+                  "freelance",
+                  "stack",
+                  "education"
+                ],
+                "x-labels": [
+                  "About",
+                  "Experience",
+                  "Impact",
+                  "Projects",
+                  "Freelance",
+                  "Toolkit",
+                  "Education"
+                ]
+              },
+              "label": {
+                "type": "string",
+                "title": "Text",
+                "maxLength": 200,
+                "minLength": 1
+              }
+            }
+          },
+          "description": "Links to hidden sections are left out automatically."
+        },
+        "button": {
+          "type": "string",
+          "title": "Contact button text",
+          "maxLength": 200,
+          "minLength": 1
+        }
+      }
+    },
+    "theme": {
+      "type": "object",
+      "title": "Colours",
+      "additionalProperties": false,
+      "required": [
+        "ink",
+        "surface",
+        "raise",
+        "paper",
+        "text",
+        "muted",
+        "dim",
+        "accent"
+      ],
+      "properties": {
+        "ink": {
+          "type": "string",
+          "title": "Page background",
+          "maxLength": 200,
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "x-widget": "color",
+          "x-error": "Use a colour like #D7FF3D"
+        },
+        "surface": {
+          "type": "string",
+          "title": "Card background",
+          "maxLength": 200,
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "x-widget": "color",
+          "x-error": "Use a colour like #D7FF3D"
+        },
+        "raise": {
+          "type": "string",
+          "title": "Raised card background",
+          "maxLength": 200,
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "x-widget": "color",
+          "x-error": "Use a colour like #D7FF3D"
+        },
+        "paper": {
+          "type": "string",
+          "title": "Light section background",
+          "maxLength": 200,
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "x-widget": "color",
+          "x-error": "Use a colour like #D7FF3D"
+        },
+        "text": {
+          "type": "string",
+          "title": "Main text",
+          "maxLength": 200,
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "x-widget": "color",
+          "x-error": "Use a colour like #D7FF3D"
+        },
+        "muted": {
+          "type": "string",
+          "title": "Secondary text",
+          "maxLength": 200,
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "x-widget": "color",
+          "x-error": "Use a colour like #D7FF3D"
+        },
+        "dim": {
+          "type": "string",
+          "title": "Small faint text",
+          "maxLength": 200,
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "x-widget": "color",
+          "x-error": "Use a colour like #D7FF3D"
+        },
+        "accent": {
+          "type": "string",
+          "title": "Accent",
+          "maxLength": 200,
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "x-widget": "color",
+          "x-error": "Use a colour like #D7FF3D"
+        }
+      }
+    },
+    "sections": {
+      "type": "array",
+      "title": "Sections",
+      "x-widget": "sections",
+      "minItems": 7,
+      "maxItems": 7,
+      "items": {
+        "type": "object",
+        "title": "Section",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "visible"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Section",
+            "enum": [
+              "about",
+              "experience",
+              "impact",
+              "work",
+              "freelance",
+              "stack",
+              "education"
+            ],
+            "x-labels": [
+              "About",
+              "Experience",
+              "Impact",
+              "Projects",
+              "Freelance",
+              "Toolkit",
+              "Education"
+            ]
+          },
+          "visible": {
+            "type": "boolean",
+            "title": "Visible"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "const": "about"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "const": "experience"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "const": "impact"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "const": "work"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "const": "freelance"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "const": "stack"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "const": "education"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

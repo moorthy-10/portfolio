@@ -1,21 +1,19 @@
+---
+import { content, navItems } from '../data/site';
+const { site, nav } = content;
+---
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"></div>
 <nav class="nav" aria-label="Primary">
-  <a class="brand" href="#top" aria-label="Moorthy, back to top"><span class="mark">VM</span><b>Moorthy</b></a>
+  <a class="brand" href="#top" aria-label={`${site.shortName}, back to top`}><span class="mark">{site.initials}</span><b>{site.shortName}</b></a>
   <ul>
-    <li class="hide-sm"><a href="#work">Work</a></li>
-    <li class="hide-sm"><a href="#freelance">Freelance</a></li>
-    <li class="hide-sm"><a href="#experience">Experience</a></li>
-    <li class="hide-sm"><a href="#stack">Stack</a></li>
-    <li class="hide-sm"><a data-resume class="is-todo" href="#contact">Resume</a></li>
-    <li><a class="cta magnetic" href="#contact">Let's talk</a></li>
-    <li class="menu-li"><button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu">Menu</button></li>
+    {navItems.map((i) => <li class="hide-sm"><a href={`#${i.section}`}>{i.label}</a></li>)}
+    {site.resume && <li class="hide-sm"><a href={site.resume}>Resume</a></li>}
+    <li><a class="cta magnetic" href="#contact">{nav.button}</a></li>
+    {(navItems.length > 0 || site.resume) && <li class="menu-li"><button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu">Menu</button></li>}
   </ul>
   <div class="mobile-menu" id="mobile-menu" hidden>
-    <a href="#work">Work</a>
-    <a href="#experience">Experience</a>
-    <a href="#freelance">Freelance</a>
-    <a href="#stack">Stack</a>
-    <a data-resume class="is-todo" href="#contact">Resume</a>
+    {navItems.map((i) => <a href={`#${i.section}`}>{i.label}</a>)}
+    {site.resume && <a href={site.resume}>Resume</a>}
   </div>
 </nav>

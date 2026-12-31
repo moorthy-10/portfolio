@@ -1,10 +1,10 @@
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { EMAIL } from '../data/site';
 
 /* The page cannot send mail itself, so it prepares the message for the visitor's email app or clipboard. */
 export function initContactForm() {
   const f = document.getElementById('cform');
   if (!f) return;
+  const EMAIL = f.dataset.email!;
   const out = document.getElementById('cform-out')!;
   const mail = document.getElementById('cf-mail') as HTMLAnchorElement;
   const copyBtn = document.getElementById('cf-copy')!;

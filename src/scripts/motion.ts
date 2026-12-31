@@ -29,16 +29,17 @@ function init() {
       if (!desk && !mob) return;
       const cleanups: Array<() => void> = [];
 
-      // Smooth scroll: buttery inertia on desktop, light smoothing on touch; data-speed parallax on desktop only
-      ScrollSmoother.create({
-        wrapper: '#smooth-wrapper',
-        content: '#smooth-content',
-        smooth: 0.8,
-        smoothTouch: 0.12,
-        ease: 'expo.out',
-        effects: desk,
-        normalizeScroll: true,
-      });
+      // Smooth scroll and data-speed parallax on desktop only; phones and tablets keep native scrolling
+      if (desk) {
+        ScrollSmoother.create({
+          wrapper: '#smooth-wrapper',
+          content: '#smooth-content',
+          smooth: 0.8,
+          ease: 'expo.out',
+          effects: true,
+          normalizeScroll: true,
+        });
+      }
 
       // Page progress line
       gsap.to('.progress', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.5 } });
@@ -87,36 +88,6 @@ function init() {
           .to('.veil', { opacity: 1, duration: 0.12 }, 0.86);
       }
 
-      // ---------- 2 · About: scrubbed word reveal ----------
-      const split = SplitText.create('.about-text', { type: 'words' });
-      gsap.fromTo(
-        split.words,
-        { opacity: 0.16 },
-        {
-          opacity: 1,
-          stagger: 0.1,
-          ease: 'none',
-          scrollTrigger: desk
-            ? { trigger: '.about', start: 'top top', end: '+=110%', pin: true, scrub: 0.8 }
-            : { trigger: '.about-text', start: 'top 80%', end: 'bottom 45%', scrub: 0.8 },
-        },
-      );
-      gsap.from('.portrait', { y: 80, rotation: -3, autoAlpha: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.portrait', start: 'top 85%' } });
-
-      // ---------- 3 · Experience ----------
-      gsap.fromTo('.tl-fill', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.exp-list', start: 'top 70%', end: 'bottom 60%', scrub: 0.8 } });
-      gsap.from('#exp-h', { yPercent: 40, autoAlpha: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: '#exp-h', start: 'top 85%' } });
-      gsap.set('.exp-item', { y: 70, autoAlpha: 0 });
-      ScrollTrigger.batch('.exp-item', {
-        start: 'top 85%',
-        once: true,
-        onEnter: (els) => {
-          gsap.to(els, { y: 0, autoAlpha: 1, stagger: 0.15, duration: 1.1, ease: 'expo.out' });
-        },
-      });
-
-      // ---------- 3b · Impact: cards rise in, numbers count up, bars fill ----------
-      gsap.fromTo('.impact-rule', { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '.impact', start: 'top 75%', end: 'top 25%', scrub: 0.8 } });
       // Reveal with IntersectionObserver: it sees the real on-screen position (smoother transforms included),
       // so cards can never stay hidden because of stale trigger positions.
       const reveal = (sel: string, from: gsap.TweenVars, to: gsap.TweenVars) => {
@@ -138,179 +109,228 @@ function init() {
           gsap.set(els, { clearProps: 'transform,opacity,visibility' });
         });
       };
-      reveal('.icard', { y: 60, autoAlpha: 0 }, { stagger: 0.1, duration: 1, ease: 'expo.out' });
-      reveal('.hl', { y: 60, autoAlpha: 0 }, { stagger: 0.12, duration: 1, ease: 'expo.out' });
-      gsap.utils.toArray<HTMLElement>('.icard .bar').forEach((b) => {
-        gsap.from(b, { scaleX: 0, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: b, start: 'top 95%', once: true } });
-      });
-      gsap.utils.toArray<HTMLElement>('.count').forEach((el) => {
-        const to = parseFloat(el.getAttribute('data-to') ?? '');
-        if (isNaN(to)) return;
-        const o = { v: 0 };
-        let done = false;
-        const run = () => {
-          if (done) return;
-          done = true;
-          gsap.to(o, {
-            v: to,
-            duration: 1.8,
-            ease: 'power3.out',
-            onUpdate: () => {
-              el.textContent = Math.round(o.v).toLocaleString('en-US');
+
+      // One builder per section. They run in page order because pinned sections shift everything below them.
+      const build: Record<string, () => void> = {
+        about() {
+          // ---------- 2 · About: scrubbed word reveal ----------
+          const split = SplitText.create('.about-text', { type: 'words' });
+          gsap.fromTo(
+            split.words,
+            { opacity: 0.16 },
+            {
+              opacity: 1,
+              stagger: 0.1,
+              ease: 'none',
+              scrollTrigger: desk
+                ? { trigger: '.about', start: 'top top', end: '+=110%', pin: true, scrub: 0.8 }
+                : { trigger: '.about-text', start: 'top 80%', end: 'bottom 45%', scrub: 0.8 },
+            },
+          );
+          gsap.from('.portrait', { y: 80, rotation: -3, autoAlpha: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.portrait', start: 'top 85%' } });
+          gsap.from('.otw > *', { y: 24, autoAlpha: 0, stagger: 0.1, duration: 0.9, ease: 'expo.out', scrollTrigger: { trigger: '.otw', start: 'top 92%' } });
+        },
+        experience() {
+          // ---------- 3 · Experience ----------
+          gsap.fromTo('.tl-fill', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.exp-list', start: 'top 70%', end: 'bottom 60%', scrub: 0.8 } });
+          gsap.from('#exp-h', { yPercent: 40, autoAlpha: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: '#exp-h', start: 'top 85%' } });
+          gsap.set('.exp-item', { y: 70, autoAlpha: 0 });
+          ScrollTrigger.batch('.exp-item', {
+            start: 'top 85%',
+            once: true,
+            onEnter: (els) => {
+              gsap.to(els, { y: 0, autoAlpha: 1, stagger: 0.15, duration: 1.1, ease: 'expo.out' });
             },
           });
-        };
-        if ('IntersectionObserver' in window) {
-          el.textContent = '0';
-          const cio = new IntersectionObserver((en) => {
-            if (en[0].isIntersecting) {
-              cio.disconnect();
-              run();
+        },
+        impact() {
+          // ---------- 3b · Impact: cards rise in, numbers count up, bars fill ----------
+          gsap.fromTo('.impact-rule', { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '.impact', start: 'top 75%', end: 'top 25%', scrub: 0.8 } });
+          reveal('.icard', { y: 60, autoAlpha: 0 }, { stagger: 0.1, duration: 1, ease: 'expo.out' });
+          gsap.utils.toArray<HTMLElement>('.icard .bar').forEach((b) => {
+            gsap.from(b, { scaleX: 0, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: b, start: 'top 95%', once: true } });
+          });
+          gsap.utils.toArray<HTMLElement>('.count').forEach((el) => {
+            const to = parseFloat(el.getAttribute('data-to') ?? '');
+            if (isNaN(to)) return;
+            const o = { v: 0 };
+            let done = false;
+            const run = () => {
+              if (done) return;
+              done = true;
+              gsap.to(o, {
+                v: to,
+                duration: 1.8,
+                ease: 'power3.out',
+                onUpdate: () => {
+                  el.textContent = Math.round(o.v).toLocaleString('en-US');
+                },
+              });
+            };
+            if ('IntersectionObserver' in window) {
+              el.textContent = '0';
+              const cio = new IntersectionObserver((en) => {
+                if (en[0].isIntersecting) {
+                  cio.disconnect();
+                  run();
+                }
+              });
+              cio.observe(el);
+              cleanups.push(() => {
+                cio.disconnect();
+                el.textContent = to.toLocaleString('en-US');
+              });
             }
           });
-          cio.observe(el);
-          cleanups.push(() => {
-            cio.disconnect();
-            el.textContent = to.toLocaleString('en-US');
-          });
-        }
-      });
-      gsap.from('.otw > *', { y: 24, autoAlpha: 0, stagger: 0.1, duration: 0.9, ease: 'expo.out', scrollTrigger: { trigger: '.otw', start: 'top 92%' } });
-
-      // ---------- 4 · Work: pinned horizontal reel ----------
-      const track = $('.work-track')!;
-      if (desk) {
-        const dist = () => Math.max(0, track.scrollWidth - window.innerWidth);
-        const curEl = $('.reel-count .cur')!;
-        const barEl = $('.reel-count .bar i')!;
-        const steps = $$<HTMLButtonElement>('.reel-steps button');
-        const reel = gsap.to(track, {
-          x: () => -dist(),
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '.work',
-            start: 'top top',
-            end: () => '+=' + dist(),
-            pin: true,
-            scrub: 1.2,
-            invalidateOnRefresh: true,
-            onUpdate: (self) => {
-              const n = Math.min(5, Math.max(1, Math.ceil(self.progress * 5.2)));
-              curEl.textContent = '0' + n;
-              gsap.set(barEl, { scaleX: self.progress });
-              steps.forEach((b, i) => {
-                if (i === n - 1) b.setAttribute('aria-current', 'true');
-                else b.removeAttribute('aria-current');
-              });
-            },
-          },
-        });
-        // Step buttons: jump straight to a project instead of scrubbing the pinned reel
-        steps.forEach((b) => {
-          b.addEventListener('click', () => {
-            const p = document.querySelectorAll('.panel')[+(b.getAttribute('data-step') ?? 0)];
-            const st = reel.scrollTrigger!;
-            const pad = parseFloat(getComputedStyle(track).paddingLeft) || 0;
-            const x = Math.min(dist(), Math.max(0, p.getBoundingClientRect().left - track.getBoundingClientRect().left - pad));
-            const y = st.start + (dist() ? x / dist() : 0) * (st.end - st.start);
-            const smoother = ScrollSmoother.get();
-            if (smoother) smoother.scrollTo(y, true);
-            else window.scrollTo({ top: y, behavior: 'smooth' });
-          });
-        });
-        gsap.utils.toArray<HTMLElement>('.panel').forEach((p) => {
-          gsap.from(p.querySelector('.viz > *'), {
-            scale: 0.7,
-            rotation: -6,
-            autoAlpha: 0.2,
-            ease: 'none',
-            scrollTrigger: { trigger: p, containerAnimation: reel, start: 'left right', end: 'center center', scrub: true },
-          });
-          gsap.from(p.querySelectorAll('.panel-copy > *'), {
-            x: 120,
-            autoAlpha: 0,
-            stagger: 0.06,
-            ease: 'none',
-            scrollTrigger: { trigger: p, containerAnimation: reel, start: 'left 90%', end: 'left 35%', scrub: true },
-          });
-        });
-        gsap.from('.intro-panel > *', { y: 60, autoAlpha: 0, stagger: 0.1, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: '.work', start: 'top 70%' } });
-      } else {
-        gsap.set('.panel', { y: 80, autoAlpha: 0 });
-        ScrollTrigger.batch('.panel', {
-          start: 'top 88%',
-          once: true,
-          onEnter: (els) => {
-            gsap.to(els, { y: 0, autoAlpha: 1, stagger: 0.12, duration: 1, ease: 'expo.out' });
-          },
-        });
-      }
-
-      // ---------- 4b · Freelance map ----------
-      const rev = $('.fl-rev')!;
-      const cty = $('.fl-cty')!;
-      const money = { v: 0 };
-      const nC = { v: 1 };
-      const fl = gsap.timeline({
-        defaults: { ease: 'power2.out' },
-        scrollTrigger: desk
-          ? { trigger: '.freelance', start: 'top top', end: '+=160%', pin: true, scrub: 1.2 }
-          : { trigger: '.freelance', start: 'top 70%', toggleActions: 'play none none none' },
-      });
-      fl.from('.fl-copy > *', { y: 50, autoAlpha: 0, stagger: 0.08, duration: 0.5 }, 0)
-        .from('.land', { autoAlpha: 0, scale: 0.94, transformOrigin: '50% 50%', duration: 0.6 }, 0)
-        .from('.pin.hub', { scale: 0, transformOrigin: '50% 50%', duration: 0.3, ease: 'back.out(2)' }, 0.4)
-        .from('.ml-in', { autoAlpha: 0, y: 10, duration: 0.3 }, 0.5)
-        .fromTo('.arc-in', { strokeDashoffset: 1, strokeDasharray: 1 }, { strokeDashoffset: 0, duration: 0.35, stagger: 0.06 }, 0.55)
-        .from('.pin-in', { scale: 0, transformOrigin: '50% 50%', duration: 0.2, stagger: 0.06 }, 0.75)
-        .to(
-          money,
-          {
-            v: 300000,
-            duration: 1.6,
-            ease: 'none',
-            onUpdate: () => {
-              rev.textContent = '₹' + (Math.round(money.v / 1000) * 1000).toLocaleString('en-IN');
-            },
-          },
-          0.5,
-        );
-      ['uk', 'ru', 'au'].forEach((k, i) => {
-        const t = 0.9 + i * 0.45;
-        fl.fromTo('.arc-' + k, { strokeDashoffset: 1, strokeDasharray: 1 }, { strokeDashoffset: 0, duration: 0.45, ease: 'power1.inOut' }, t)
-          .from('.pin-' + k, { scale: 0, transformOrigin: '50% 50%', duration: 0.25, ease: 'back.out(2.5)' }, t + 0.4)
-          .from('.ml-' + k, { autoAlpha: 0, y: 12, duration: 0.25 }, t + 0.42)
-          .to(
-            nC,
-            {
-              v: i + 2,
-              duration: 0.2,
-              onUpdate: () => {
-                cty.textContent = String(Math.round(nC.v));
-              },
-            },
-            t + 0.4,
-          );
-      });
-      fl.from('.comets', { autoAlpha: 0, duration: 0.3 }, 2.3);
-      cty.textContent = '1';
-      gsap.set('.group', { y: 60, autoAlpha: 0 });
-      ScrollTrigger.batch('.group', {
-        start: 'top 90%',
-        once: true,
-        onEnter: (els) => {
-          gsap.to(els, { y: 0, autoAlpha: 1, stagger: 0.08, duration: 0.9, ease: 'expo.out' });
         },
-      });
-
-      // ---------- 6 · Education ----------
-      gsap.from('.edu-row, .focus', { y: 50, autoAlpha: 0, stagger: 0.12, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '.edu', start: 'top 80%' } });
-      gsap.from('.focus-tile', { y: 24, autoAlpha: 0, stagger: 0.07, duration: 0.8, ease: 'expo.out', scrollTrigger: { trigger: '.focus', start: 'top 85%' } });
-      gsap.from('.cpanel', { y: 60, autoAlpha: 0, stagger: 0.12, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '.cgrid', start: 'top 88%' } });
+        work() {
+          // ---------- 4 · Work: pinned horizontal reel ----------
+          const track = $('.work-track')!;
+          if (desk) {
+            const dist = () => Math.max(0, track.scrollWidth - window.innerWidth);
+            const curEl = $('.reel-count .cur')!;
+            const barEl = $('.reel-count .bar i')!;
+            const steps = $$<HTMLButtonElement>('.reel-steps button');
+            const reel = gsap.to(track, {
+              x: () => -dist(),
+              ease: 'none',
+              scrollTrigger: {
+                trigger: '.work',
+                start: 'top top',
+                end: () => '+=' + dist(),
+                pin: true,
+                scrub: 1.2,
+                invalidateOnRefresh: true,
+                onUpdate: (self) => {
+                  const n = Math.min(steps.length, Math.max(1, Math.ceil(self.progress * steps.length * 1.04)));
+                  curEl.textContent = String(n).padStart(2, '0');
+                  gsap.set(barEl, { scaleX: self.progress });
+                  steps.forEach((b, i) => {
+                    if (i === n - 1) b.setAttribute('aria-current', 'true');
+                    else b.removeAttribute('aria-current');
+                  });
+                },
+              },
+            });
+            // Step buttons: jump straight to a project instead of scrubbing the pinned reel
+            steps.forEach((b) => {
+              b.addEventListener('click', () => {
+                const p = document.querySelectorAll('.panel')[+(b.getAttribute('data-step') ?? 0)];
+                const st = reel.scrollTrigger!;
+                const pad = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+                const x = Math.min(dist(), Math.max(0, p.getBoundingClientRect().left - track.getBoundingClientRect().left - pad));
+                const y = st.start + (dist() ? x / dist() : 0) * (st.end - st.start);
+                const smoother = ScrollSmoother.get();
+                if (smoother) smoother.scrollTo(y, true);
+                else window.scrollTo({ top: y, behavior: 'smooth' });
+              });
+            });
+            gsap.utils.toArray<HTMLElement>('.panel').forEach((p) => {
+              gsap.from(p.querySelector('.viz > *'), {
+                scale: 0.7,
+                rotation: -6,
+                autoAlpha: 0.2,
+                ease: 'none',
+                scrollTrigger: { trigger: p, containerAnimation: reel, start: 'left right', end: 'center center', scrub: true },
+              });
+              gsap.from(p.querySelectorAll('.panel-copy > *'), {
+                x: 120,
+                autoAlpha: 0,
+                stagger: 0.06,
+                ease: 'none',
+                scrollTrigger: { trigger: p, containerAnimation: reel, start: 'left 90%', end: 'left 35%', scrub: true },
+              });
+            });
+            gsap.from('.intro-panel > *', { y: 60, autoAlpha: 0, stagger: 0.1, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: '.work', start: 'top 70%' } });
+          } else {
+            gsap.set('.panel', { y: 80, autoAlpha: 0 });
+            ScrollTrigger.batch('.panel', {
+              start: 'top 88%',
+              once: true,
+              onEnter: (els) => {
+                gsap.to(els, { y: 0, autoAlpha: 1, stagger: 0.12, duration: 1, ease: 'expo.out' });
+              },
+            });
+          }
+        },
+        freelance() {
+          // ---------- 4b · Freelance map ----------
+          const rev = $('.fl-rev')!;
+          const cty = $('.fl-cty')!;
+          const amount = Number(rev.dataset.amount);
+          const currency = rev.dataset.currency ?? '';
+          const locale = currency === '₹' ? 'en-IN' : 'en-US';
+          const money = { v: 0 };
+          const nC = { v: 1 };
+          const fl = gsap.timeline({
+            defaults: { ease: 'power2.out' },
+            scrollTrigger: desk
+              ? { trigger: '.freelance', start: 'top top', end: '+=160%', pin: true, scrub: 1.2 }
+              : { trigger: '.freelance', start: 'top 70%', toggleActions: 'play none none none' },
+          });
+          fl.from('.fl-copy > *', { y: 50, autoAlpha: 0, stagger: 0.08, duration: 0.5 }, 0)
+            .from('.land', { autoAlpha: 0, scale: 0.94, transformOrigin: '50% 50%', duration: 0.6 }, 0)
+            .from('.pin.hub', { scale: 0, transformOrigin: '50% 50%', duration: 0.3, ease: 'back.out(2)' }, 0.4)
+            .from('.ml-in', { autoAlpha: 0, y: 10, duration: 0.3 }, 0.5)
+            .fromTo('.arc-in', { strokeDashoffset: 1, strokeDasharray: 1 }, { strokeDashoffset: 0, duration: 0.35, stagger: 0.06 }, 0.55)
+            .from('.pin-in', { scale: 0, transformOrigin: '50% 50%', duration: 0.2, stagger: 0.06 }, 0.75)
+            .to(
+              money,
+              {
+                v: amount,
+                duration: 1.6,
+                ease: 'none',
+                onUpdate: () => {
+                  rev.textContent = currency + (money.v === amount ? amount : Math.round(money.v / 1000) * 1000).toLocaleString(locale);
+                },
+              },
+              0.5,
+            );
+          const arcs = $$<SVGPathElement>('.arc-out');
+          const pins = $$<SVGGElement>('.pin-out');
+          const labels = $$('.ml-out');
+          arcs.forEach((arc, i) => {
+            const t = 0.9 + i * 0.45;
+            fl.fromTo(arc, { strokeDashoffset: 1, strokeDasharray: 1 }, { strokeDashoffset: 0, duration: 0.45, ease: 'power1.inOut' }, t)
+              .from(pins[i], { scale: 0, transformOrigin: '50% 50%', duration: 0.25, ease: 'back.out(2.5)' }, t + 0.4)
+              .from(labels[i], { autoAlpha: 0, y: 12, duration: 0.25 }, t + 0.42)
+              .to(
+                nC,
+                {
+                  v: i + 2,
+                  duration: 0.2,
+                  onUpdate: () => {
+                    cty.textContent = String(Math.round(nC.v));
+                  },
+                },
+                t + 0.4,
+              );
+          });
+          fl.from('.comets', { autoAlpha: 0, duration: 0.3 }, 0.95 + arcs.length * 0.45);
+          cty.textContent = '1';
+        },
+        stack() {
+          gsap.set('.group', { y: 60, autoAlpha: 0 });
+          ScrollTrigger.batch('.group', {
+            start: 'top 90%',
+            once: true,
+            onEnter: (els) => {
+              gsap.to(els, { y: 0, autoAlpha: 1, stagger: 0.08, duration: 0.9, ease: 'expo.out' });
+            },
+          });
+        },
+        education() {
+          // ---------- 6 · Education ----------
+          gsap.from('.edu-row, .focus', { y: 50, autoAlpha: 0, stagger: 0.12, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '.edu', start: 'top 80%' } });
+          gsap.from('.focus-tile', { y: 24, autoAlpha: 0, stagger: 0.07, duration: 0.8, ease: 'expo.out', scrollTrigger: { trigger: '.focus', start: 'top 85%' } });
+        },
+      };
+      $$('#main > section').forEach((el) => build[el.id]?.());
 
       // ---------- 7 · Contact ----------
       gsap.fromTo('.contact h2', { scale: 0.72, autoAlpha: 0.25 }, { scale: 1, autoAlpha: 1, ease: 'none', scrollTrigger: { trigger: '.contact', start: 'top 90%', end: 'top 20%', scrub: 0.8 } });
       gsap.fromTo('.giant div', { xPercent: 8 }, { xPercent: -24, ease: 'none', scrollTrigger: { trigger: '.giant', start: 'top bottom', end: 'bottom top', scrub: 0.8 } });
+      gsap.from('.cpanel', { y: 60, autoAlpha: 0, stagger: 0.12, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '.cgrid', start: 'top 88%' } });
 
       // ---------- Magnetic buttons (mouse only) ----------
       if (cond.hover) {

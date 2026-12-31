@@ -11,6 +11,9 @@ import Stack from '../components/Stack.astro';
 import Education from '../components/Education.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
+import { visibleSections } from '../data/site';
+
+const components = { about: About, experience: Experience, impact: Impact, work: Work, freelance: Freelance, stack: Stack, education: Education };
 ---
 
 <Base>
@@ -19,15 +22,11 @@ import Footer from '../components/Footer.astro';
     <div id="smooth-content">
       <main id="main">
         <Hero />
-        <About />
-        <Experience />
-        <Impact />
-        <Work />
-        <Freelance />
-        <Stack />
-        <Education />
+        {visibleSections.map((id) => {
+          const Section = components[id];
+          return <Section />;
+        })}
         <Contact />
-        <div class="giant" aria-hidden="true"><div>Veilu Kantha Moorthy · AI Engineer</div></div>
         <Footer />
       </main>
     </div>
