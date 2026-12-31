@@ -152,6 +152,8 @@ img,svg{max-width:100%}
 .portrait .mono-big{font:800 clamp(110px,12vw,170px)/.8 var(--display);letter-spacing:-.06em;color:var(--accent)}
 .portrait .ring{position:absolute;right:-30%;top:-20%;width:90%;aspect-ratio:1;border-radius:50%;border:1px solid color-mix(in srgb,var(--accent) 25%,transparent)}
 .portrait .ring.r2{right:-45%;top:-35%;width:120%;border-color:rgba(236,235,230,.08)}
+.portrait.has-photo{aspect-ratio:auto;gap:24px}
+.portrait .photo{display:block;width:calc(100% + 48px);max-width:none;margin:-24px -24px 0;aspect-ratio:1;object-fit:cover;object-position:50% 25%}
 .portrait dl{margin:0;display:grid;gap:10px;font-size:14px;position:relative}
 .portrait dt{font:500 12px/1 var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.1em}
 .portrait dd{margin:4px 0 0}

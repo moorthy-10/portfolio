@@ -1,5 +1,6 @@
 {
   "site": {
+    "photo": "",
     "name": "Veilu Kantha Moorthy",
     "shortName": "Moorthy",
     "initials": "VM",
@@ -8,7 +9,7 @@
     "countryCode": "IN",
     "email": "veilukanthamoorthysan10@gmail.com",
     "github": "https://github.com/moorthy-10",
-    "linkedin": "",
+    "linkedin": "https://www.linkedin.com/in/veilu/",
     "resume": "",
     "url": "https://portfolio-one-xi-94.vercel.app",
     "title": "Veilu Kantha Moorthy Portfolio",
@@ -32,7 +33,7 @@
     "text": "#ECEBE6",
     "muted": "#A3A29B",
     "dim": "#8C8B84",
-    "accent": "#D7FF3D"
+    "accent": "#54FF3D"
   },
   "nav": {
     "items": [
@@ -422,8 +423,8 @@
   },
   "freelance": {
     "label": "Freelance",
-    "heading": "Clients across *four countries.*",
-    "text": "Independent projects for clients in India, the United Kingdom, Russia and Australia, with most of the work coming from India.",
+    "heading": "Clients across *five countries.*",
+    "text": "Independent projects for clients in India, the United Kingdom, Russia, Australia and Saudi Arabia, with most of the work coming from India.",
     "currency": "₹",
     "earned": 300000,
     "earnedLabel": "earned from freelance projects",
@@ -435,7 +436,7 @@
       "RAG chatbots",
       "and more"
     ],
-    "mapDescription": "World map with connections from Chennai, India to clients in the United Kingdom, Russia, Australia and several Indian cities",
+    "mapDescription": "World map with connections from Chennai, India to clients in the United Kingdom, Russia, Australia, Saudi Arabia and several Indian cities",
     "home": {
       "code": "IN",
       "name": "India · home base, most clients",
@@ -462,6 +463,13 @@
         "name": "Australia",
         "lat": -25,
         "lon": 134,
+        "labelSide": "above"
+      },
+      {
+        "code": "SA",
+        "name": "Saudi Arabia",
+        "lat": 23.886,
+        "lon": 45.079,
         "labelSide": "above"
       }
     ],

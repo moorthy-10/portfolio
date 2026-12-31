@@ -16,9 +16,13 @@ const { about, site } = content;
           {about.options.length > 0 && <ul class="otw-avail">{about.options.map((o) => <li><Icon name={o.icon} />{o.text}</li>)}</ul>}
         </div>
       </div>
-      <aside class="portrait" data-speed="1.08" aria-label="Quick facts">
-        <span class="ring" aria-hidden="true"></span><span class="ring r2" aria-hidden="true"></span>
-        <span class="mono-big" aria-hidden="true">{site.initials}</span>
+      <aside class:list={['portrait', { 'has-photo': site.photo }]} data-speed="1.08" aria-label="Quick facts">
+        {site.photo ? <img class="photo" src={site.photo} alt={site.name} loading="lazy" decoding="async" /> : (
+          <>
+            <span class="ring" aria-hidden="true"></span><span class="ring r2" aria-hidden="true"></span>
+            <span class="mono-big" aria-hidden="true">{site.initials}</span>
+          </>
+        )}
         <dl>
           {about.facts.map((f) => <div><dt>{f.label}</dt><dd class={f.live ? 'status' : undefined}>{f.live && <span class="pulse" aria-hidden="true"></span>}{f.value}</dd></div>)}
         </dl>

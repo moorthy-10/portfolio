@@ -16,7 +16,7 @@ export interface Project {
 
 export interface Content {
   site: {
-    name: string; shortName: string; initials: string; jobTitle: string; city: string; countryCode: string;
+    photo: string; name: string; shortName: string; initials: string; jobTitle: string; city: string; countryCode: string;
     email: string; github: string; linkedin: string; resume: string; url: string; title: string; description: string;
     socialTitle: string; socialDescription: string; socialImage: string; knowsAbout: string[];
   };

@@ -17,6 +17,7 @@ const jsonLd = {
   '@type': 'Person',
   name: site.name,
   jobTitle: site.jobTitle,
+  ...(site.photo && { image: new URL(site.photo, Astro.site).href }),
   url: canonical,
   sameAs: [site.github, site.linkedin].filter(Boolean),
   address: { '@type': 'PostalAddress', addressLocality: site.city, addressCountry: site.countryCode },

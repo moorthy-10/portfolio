@@ -1306,9 +1306,10 @@
     },
     "site": {
       "type": "object",
-      "title": "Profile, links and SEO",
+      "title": "Profile",
       "additionalProperties": false,
       "required": [
+        "photo",
         "name",
         "shortName",
         "initials",
@@ -1328,39 +1329,56 @@
         "knowsAbout"
       ],
       "properties": {
+        "photo": {
+          "type": "string",
+          "title": "Profile photo",
+          "maxLength": 200,
+          "pattern": "^$|^/uploads/[a-z0-9-]+\\.(png|jpg|webp)$",
+          "x-widget": "image",
+          "x-round": true,
+          "x-error": "Upload a PNG, JPG or WebP image",
+          "description": "Shown in the About card. Without a photo, your initials are shown.",
+          "x-group": "Profile"
+        },
         "name": {
           "type": "string",
           "title": "Full name",
           "maxLength": 200,
-          "minLength": 1
+          "minLength": 1,
+          "x-group": "Profile"
         },
         "shortName": {
           "type": "string",
           "title": "Short name in the top bar",
           "maxLength": 200,
-          "minLength": 1
+          "minLength": 1,
+          "x-group": "Profile"
         },
         "initials": {
           "type": "string",
           "title": "Initials",
           "maxLength": 3,
-          "minLength": 1
+          "minLength": 1,
+          "x-group": "Profile"
         },
         "jobTitle": {
           "type": "string",
           "title": "Job title",
           "maxLength": 200,
-          "minLength": 1
+          "minLength": 1,
+          "x-group": "Profile"
         },
         "city": {
           "type": "string",
           "title": "City",
-          "maxLength": 200
+          "maxLength": 200,
+          "x-group": "Profile"
         },
         "countryCode": {
           "type": "string",
           "title": "Country code",
-          "maxLength": 2
+          "maxLength": 2,
+          "x-group": "Profile"
         },
         "email": {
           "type": "string",
@@ -1368,14 +1386,16 @@
           "maxLength": 200,
           "minLength": 1,
           "pattern": "^[^\\s@<>\"]+@[^\\s@<>\"]+\\.[^\\s@<>\"]+$",
-          "x-error": "Enter an email like name@example.com"
+          "x-error": "Enter an email like name@example.com",
+          "x-group": "Contact and links"
         },
         "github": {
           "type": "string",
           "title": "GitHub link",
           "maxLength": 200,
           "pattern": "^$|^https://[^\\s\"<>]+$",
-          "x-error": "Use a full link that starts with https://"
+          "x-error": "Use a full link that starts with https://",
+          "x-group": "Contact and links"
         },
         "linkedin": {
           "type": "string",
@@ -1383,7 +1403,8 @@
           "maxLength": 200,
           "pattern": "^$|^https://[^\\s\"<>]+$",
           "x-error": "Use a full link that starts with https://",
-          "description": "Leave empty to hide it."
+          "description": "Leave empty to hide it.",
+          "x-group": "Contact and links"
         },
         "resume": {
           "type": "string",
@@ -1392,7 +1413,8 @@
           "pattern": "^$|^/uploads/[a-z0-9-]+\\.pdf$",
           "x-widget": "pdf",
           "x-error": "Upload a PDF file",
-          "description": "Resume buttons appear on the site once a file is uploaded."
+          "description": "Resume buttons appear on the site once a file is uploaded.",
+          "x-group": "Contact and links"
         },
         "url": {
           "type": "string",
@@ -1400,29 +1422,34 @@
           "maxLength": 200,
           "pattern": "^$|^https://[^\\s\"<>]+$",
           "x-error": "Use a full link that starts with https://",
-          "minLength": 1
+          "minLength": 1,
+          "x-group": "Contact and links"
         },
         "title": {
           "type": "string",
           "title": "Browser tab title",
           "maxLength": 200,
-          "minLength": 1
+          "minLength": 1,
+          "x-group": "Google and sharing"
         },
         "description": {
           "type": "string",
           "title": "Google description",
           "maxLength": 300,
-          "x-widget": "textarea"
+          "x-widget": "textarea",
+          "x-group": "Google and sharing"
         },
         "socialTitle": {
           "type": "string",
           "title": "Title when shared",
-          "maxLength": 200
+          "maxLength": 200,
+          "x-group": "Google and sharing"
         },
         "socialDescription": {
           "type": "string",
           "title": "Description when shared",
-          "maxLength": 300
+          "maxLength": 300,
+          "x-group": "Google and sharing"
         },
         "socialImage": {
           "type": "string",
@@ -1432,7 +1459,8 @@
           "x-widget": "image",
           "x-error": "Upload a PNG, JPG or WebP image",
           "minLength": 1,
-          "description": "Best size: 1200 x 630."
+          "description": "Best size: 1200 x 630.",
+          "x-group": "Google and sharing"
         },
         "knowsAbout": {
           "type": "array",
