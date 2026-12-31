@@ -71,7 +71,9 @@ export function initSatin() {
   });
   gl.uniform3f(U.uBody, 0.58, 0.6, 0.65); // satin body: graphite silver
   gl.uniform3f(U.uSheen, 0.95, 0.96, 1.0); // sheen: bright silver
-  gl.uniform3f(U.uBg, 0.024, 0.026, 0.031); // deep creases
+  // deep creases: a darker shade of the page background
+  const [r, g, b] = [1, 3, 5].map((i) => (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--color-ink').trim().slice(i, i + 2), 16) / 255) * 0.61);
+  gl.uniform3f(U.uBg, r, g, b);
 
   const dprCap = coarse ? 1 : 1.5;
   const resize = () => {

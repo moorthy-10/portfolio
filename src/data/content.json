@@ -1,0 +1,681 @@
+{
+  "site": {
+    "name": "Veilu Kantha Moorthy",
+    "shortName": "Moorthy",
+    "initials": "VM",
+    "jobTitle": "AI Engineer",
+    "city": "Chennai",
+    "countryCode": "IN",
+    "email": "veilukanthamoorthysan10@gmail.com",
+    "github": "https://github.com/moorthy-10",
+    "linkedin": "",
+    "resume": "",
+    "url": "https://portfolio-one-xi-94.vercel.app",
+    "title": "Veilu Kantha Moorthy Portfolio",
+    "description": "Veilu Kantha Moorthy, AI engineer in Chennai: agentic AI, voice agents, RAG chatbots and workflow automation.",
+    "socialTitle": "Veilu Kantha Moorthy · AI Engineer",
+    "socialDescription": "Agentic AI, voice agents, RAG chatbots and workflow automation.",
+    "socialImage": "/og.png",
+    "knowsAbout": [
+      "Agentic AI",
+      "Voice agents",
+      "RAG chatbots",
+      "Workflow automation",
+      "LLMs"
+    ]
+  },
+  "theme": {
+    "ink": "#0A0B0D",
+    "surface": "#121418",
+    "raise": "#1A1D22",
+    "paper": "#F1F0EA",
+    "text": "#ECEBE6",
+    "muted": "#A3A29B",
+    "dim": "#8C8B84",
+    "accent": "#D7FF3D"
+  },
+  "nav": {
+    "items": [
+      {
+        "section": "work",
+        "label": "Work"
+      },
+      {
+        "section": "freelance",
+        "label": "Freelance"
+      },
+      {
+        "section": "experience",
+        "label": "Experience"
+      },
+      {
+        "section": "stack",
+        "label": "Stack"
+      }
+    ],
+    "button": "Let's talk"
+  },
+  "sections": [
+    {
+      "id": "about",
+      "visible": true
+    },
+    {
+      "id": "experience",
+      "visible": true
+    },
+    {
+      "id": "impact",
+      "visible": true
+    },
+    {
+      "id": "work",
+      "visible": true
+    },
+    {
+      "id": "freelance",
+      "visible": true
+    },
+    {
+      "id": "stack",
+      "visible": true
+    },
+    {
+      "id": "education",
+      "visible": true
+    }
+  ],
+  "hero": {
+    "prompt": "~/moorthy $ whoami",
+    "lines": [
+      "AI engineer.",
+      "Agent builder.",
+      "*Systems that ship.*"
+    ],
+    "intro": "I'm Veilu Kantha Moorthy. I build LLM products, voice agents and automation pipelines in Chennai, and keep them reliable with validation and monitoring.",
+    "button": "See selected work",
+    "terminal": {
+      "title": "boot.sh",
+      "command": "init portfolio --owner moorthy",
+      "steps": [
+        "loading LLM stack",
+        "connecting n8n + webhooks",
+        "indexing knowledge base"
+      ],
+      "result": "3 agents online"
+    },
+    "cards": {
+      "voiceLabel": "VOICE AGENT",
+      "voiceText": "Appointment booked",
+      "chatLabel": "RAG CHATBOT",
+      "chatText": "3 sources cited",
+      "flowLabel": "n8n · lead-to-CRM",
+      "flowText": "✓ Workflow ran"
+    }
+  },
+  "about": {
+    "label": "About",
+    "text": "An AI product developer who builds *agentic workflows* and intelligent automation, working across LLMs, cloud infrastructure and modern frameworks to take ideas from prototype to production-ready products.",
+    "status": "Open to Work",
+    "roles": [
+      "AI Engineer",
+      "AI Product Engineer",
+      "AI Developer",
+      "AI Automation Engineer",
+      "Product Engineer"
+    ],
+    "options": [
+      {
+        "text": "Remote opportunities",
+        "icon": "home"
+      },
+      {
+        "text": "Open to relocation",
+        "icon": "relocate"
+      },
+      {
+        "text": "International opportunities",
+        "icon": "globe"
+      }
+    ],
+    "facts": [
+      {
+        "label": "Based in",
+        "value": "Porur, Chennai, India",
+        "live": false
+      },
+      {
+        "label": "Currently",
+        "value": "AI Product Engineer, Cloco IT",
+        "live": false
+      },
+      {
+        "label": "Status",
+        "value": "Open to Work",
+        "live": true
+      },
+      {
+        "label": "Focus",
+        "value": "LLMs · Voice AI · Automation",
+        "live": false
+      }
+    ]
+  },
+  "experience": {
+    "label": "Experience",
+    "heading": "Where the work *shipped.*",
+    "watermark": "2025—NOW",
+    "jobs": [
+      {
+        "role": "AI Product Engineer",
+        "company": "Cloco IT",
+        "dates": "Now · Jul 2026 – Present",
+        "current": true,
+        "points": [
+          "Rebuilding an existing WordPress site as a React application backed by MongoDB, including migrating its existing users."
+        ]
+      },
+      {
+        "role": "AI Product Engineer",
+        "company": "GenLab",
+        "dates": "May 2025 – Jun 2026",
+        "current": false,
+        "points": [
+          "Designed and deployed AI-powered products and agentic workflows using LLMs to automate business processes.",
+          "Built multi-step automation pipelines in n8n and Zapier, reducing manual effort and improving operational efficiency.",
+          "Integrated APIs, webhooks, databases and third-party platforms for seamless real-time data exchange.",
+          "Implemented prompt engineering, response validation and workflow monitoring to improve AI reliability and performance."
+        ]
+      },
+      {
+        "role": "Data Engineer",
+        "company": "GenLab",
+        "dates": "",
+        "current": false,
+        "points": [
+          "Built and maintained ETL pipelines and supported data warehouse operations.",
+          "Analyzed and transformed data with SQL, Excel and Python, and created reports and dashboards to support business decisions."
+        ]
+      }
+    ]
+  },
+  "impact": {
+    "label": "Impact",
+    "heading": "Impact & results, *in numbers.*",
+    "badges": {
+      "approx": "≈ Approx.",
+      "approxMeaning": "Approximate figure from project use",
+      "target": "Target",
+      "targetMeaning": "Goal figure, pending formal measurement",
+      "client": "Client outcome",
+      "clientMeaning": "The client's business result"
+    },
+    "cards": [
+      {
+        "title": "AI Voice Agent",
+        "value": "1,000–2,000",
+        "suffix": "",
+        "label": "potential calls per day",
+        "badge": "approx",
+        "comparison": {
+          "leftLabel": "Human",
+          "leftValue": "≈70",
+          "leftPercent": 3.5,
+          "rightLabel": "AI",
+          "rightValue": "1–2K",
+          "description": "A human agent typically handles about 70 calls a day; the AI voice agent can potentially handle 1,000 to 2,000, depending on infrastructure and concurrency."
+        },
+        "metrics": [
+          {
+            "label": "Call capacity",
+            "value": "100+ min",
+            "badge": "approx"
+          },
+          {
+            "label": "Response latency",
+            "value": "~0.1 s",
+            "badge": "target"
+          },
+          {
+            "label": "Work saved",
+            "value": "≈ 12 h/week",
+            "badge": "none"
+          }
+        ],
+        "features": [
+          "Human-like conversations",
+          "Outbound campaigns + inbound calls"
+        ],
+        "note": ""
+      },
+      {
+        "title": "AI Knowledge Base Chatbot",
+        "value": "80–95",
+        "suffix": "%",
+        "label": "answer accuracy",
+        "badge": "target",
+        "comparison": {
+          "leftLabel": "",
+          "leftValue": "",
+          "leftPercent": 0,
+          "rightLabel": "",
+          "rightValue": "",
+          "description": ""
+        },
+        "metrics": [
+          {
+            "label": "Work saved",
+            "value": "≈ 20 h/week",
+            "badge": "approx"
+          }
+        ],
+        "features": [
+          "Answers from provided documentation",
+          "Retrieves from connected knowledge sources",
+          "Follows predefined step-by-step workflows",
+          "Built for production business use"
+        ],
+        "note": ""
+      },
+      {
+        "title": "E-commerce Transformation",
+        "value": "₹3L",
+        "suffix": "/month",
+        "label": "client revenue reached",
+        "badge": "client",
+        "comparison": {
+          "leftLabel": "",
+          "leftValue": "",
+          "leftPercent": 0,
+          "rightLabel": "",
+          "rightValue": "",
+          "description": ""
+        },
+        "metrics": [],
+        "features": [
+          "Manual selling turned into a full e-commerce platform",
+          "Automated the customer purchase journey",
+          "Improved the overall sales process"
+        ],
+        "note": "Approximate. This is the client's business outcome, not personal revenue."
+      },
+      {
+        "title": "Website Performance Optimization",
+        "value": "Full",
+        "suffix": "migration",
+        "label": "old site → modern React app, users included",
+        "badge": "none",
+        "comparison": {
+          "leftLabel": "",
+          "leftValue": "",
+          "leftPercent": 0,
+          "rightLabel": "",
+          "rightValue": "",
+          "description": ""
+        },
+        "metrics": [],
+        "features": [
+          "Replaced the old, slow website with React",
+          "Faster, more responsive experience",
+          "Existing users migrated to the new platform",
+          "Improved overall user experience"
+        ],
+        "note": "A complete migration and modernization, not just a UI redesign."
+      }
+    ]
+  },
+  "work": {
+    "label": "Selected work",
+    "heading": "Five systems, *one idea:* less busywork.",
+    "intro": "From voice agents that answer the phone to pipelines that run overnight, each project removes a manual step.",
+    "projects": [
+      {
+        "title": "Conversational AI Voice Agent Platform",
+        "tag": "",
+        "description": "Voice agents for customer support and appointment booking. Real-time speech processing and context-aware replies improve interaction accuracy and cut response latency.",
+        "result": "Automates customer-support calls and appointment booking.",
+        "links": [],
+        "tags": [
+          "STT",
+          "LLMs",
+          "TTS",
+          "Real-time"
+        ],
+        "visual": "wave",
+        "image": "",
+        "imageAlt": "",
+        "caption": "STT → LLM → TTS",
+        "status": "live call"
+      },
+      {
+        "title": "RAG-Based Chatbot",
+        "tag": "",
+        "description": "Retrieval-augmented chatbots that answer domain-specific questions from a knowledge base, grounding every reply in vector-search results.",
+        "result": "Answers questions straight from the provided documentation.",
+        "links": [],
+        "tags": [
+          "RAG",
+          "Vector search",
+          "LLMs"
+        ],
+        "visual": "image",
+        "image": "/assets/landing-preview.webp",
+        "imageAlt": "AI Assistant chatbot website: shown on a laptop: a sidebar with New Chat, History and Settings, a greeting, and a sample conversation about AI agents.",
+        "caption": "",
+        "status": ""
+      },
+      {
+        "title": "Agentic AI Automation",
+        "tag": "",
+        "description": "Autonomous AI workflows that combine n8n, APIs, webhooks and LLMs to run business processes end to end.",
+        "result": "Repetitive manual tasks automated end to end.",
+        "links": [],
+        "tags": [
+          "n8n",
+          "Webhooks",
+          "APIs",
+          "LLMs"
+        ],
+        "visual": "workflow",
+        "image": "",
+        "imageAlt": "",
+        "caption": "n8n · AI agent workflow",
+        "status": ""
+      },
+      {
+        "title": "Jewellery E-Commerce Platform",
+        "tag": "",
+        "description": "A responsive web app for a jewellery business with product management, customer engagement and online sales, designed, built and deployed end to end.",
+        "result": "Turned the client's manual selling into a full e-commerce platform.",
+        "links": [],
+        "tags": [
+          "Web app",
+          "Product management",
+          "Online sales"
+        ],
+        "visual": "gem",
+        "image": "",
+        "imageAlt": "",
+        "caption": "",
+        "status": ""
+      },
+      {
+        "title": "WordPress to React Rebuild",
+        "tag": "Cloco IT",
+        "description": "Rebuilding an existing WordPress site as a React application on MongoDB, and migrating its existing users to the new platform.",
+        "result": "Full migration to React, including existing users",
+        "links": [],
+        "tags": [
+          "React",
+          "MongoDB",
+          "User migration",
+          "WordPress"
+        ],
+        "visual": "migration",
+        "image": "",
+        "imageAlt": "",
+        "caption": "",
+        "status": "in progress"
+      }
+    ],
+    "endText": "More experiments live on GitHub."
+  },
+  "freelance": {
+    "label": "Freelance",
+    "heading": "Clients across *four countries.*",
+    "text": "Independent projects for clients in India, the United Kingdom, Russia and Australia, with most of the work coming from India.",
+    "currency": "₹",
+    "earned": 300000,
+    "earnedLabel": "earned from freelance projects",
+    "countriesLabel": "countries served",
+    "services": [
+      "n8n automation",
+      "E-commerce",
+      "LLM applications",
+      "RAG chatbots",
+      "and more"
+    ],
+    "mapDescription": "World map with connections from Chennai, India to clients in the United Kingdom, Russia, Australia and several Indian cities",
+    "home": {
+      "code": "IN",
+      "name": "India · home base, most clients",
+      "lat": 13.08,
+      "lon": 80.27
+    },
+    "countries": [
+      {
+        "code": "UK",
+        "name": "United Kingdom",
+        "lat": 52.5,
+        "lon": -1.5,
+        "labelSide": "left"
+      },
+      {
+        "code": "RU",
+        "name": "Russia",
+        "lat": 56,
+        "lon": 45,
+        "labelSide": "above"
+      },
+      {
+        "code": "AU",
+        "name": "Australia",
+        "lat": -25,
+        "lon": 134,
+        "labelSide": "above"
+      }
+    ],
+    "cities": [
+      {
+        "name": "Mumbai",
+        "lat": 19.07,
+        "lon": 72.87
+      },
+      {
+        "name": "Delhi",
+        "lat": 28.6,
+        "lon": 77.2
+      },
+      {
+        "name": "Kolkata",
+        "lat": 22.57,
+        "lon": 88.36
+      },
+      {
+        "name": "Hyderabad",
+        "lat": 17.41,
+        "lon": 78.5
+      }
+    ]
+  },
+  "stack": {
+    "label": "Toolkit",
+    "heading": "The stack behind *the agents.*",
+    "groups": [
+      {
+        "name": "AI & LLM",
+        "tools": [
+          {
+            "name": "OpenAI",
+            "icon": "openai",
+            "color": "#E8E6DC"
+          },
+          {
+            "name": "Anthropic",
+            "icon": "anthropic",
+            "color": "#E8E6DC"
+          },
+          {
+            "name": "Google Gemini",
+            "icon": "googlegemini",
+            "color": "#8E75B2"
+          },
+          {
+            "name": "Hugging Face",
+            "icon": "huggingface",
+            "color": "#FFD21E"
+          },
+          {
+            "name": "LangChain",
+            "icon": "langchain",
+            "color": "#7FC8FF"
+          }
+        ]
+      },
+      {
+        "name": "Automation",
+        "tools": [
+          {
+            "name": "n8n",
+            "icon": "n8n",
+            "color": "#FF91AC"
+          },
+          {
+            "name": "Zapier",
+            "icon": "zapier",
+            "color": "#FF4F00"
+          }
+        ]
+      },
+      {
+        "name": "Development",
+        "tools": [
+          {
+            "name": "React",
+            "icon": "react",
+            "color": "#61DAFB"
+          },
+          {
+            "name": "Next.js",
+            "icon": "nextjs",
+            "color": "#E8E6DC"
+          },
+          {
+            "name": "Node.js",
+            "icon": "nodejs",
+            "color": "#5FA04E"
+          },
+          {
+            "name": "Python",
+            "icon": "python",
+            "color": "#5A9BD5"
+          },
+          {
+            "name": "TypeScript",
+            "icon": "typescript",
+            "color": "#3178C6"
+          },
+          {
+            "name": "JavaScript",
+            "icon": "javascript",
+            "color": "#F7DF1E"
+          }
+        ]
+      },
+      {
+        "name": "Infrastructure & Tools",
+        "tools": [
+          {
+            "name": "AWS",
+            "icon": "aws",
+            "color": "#FF9900"
+          },
+          {
+            "name": "Docker",
+            "icon": "docker",
+            "color": "#2496ED"
+          },
+          {
+            "name": "GitHub",
+            "icon": "github",
+            "color": "#E8E6DC"
+          },
+          {
+            "name": "PostgreSQL",
+            "icon": "postgresql",
+            "color": "#6E95F2"
+          },
+          {
+            "name": "MongoDB",
+            "icon": "mongodb",
+            "color": "#47A248"
+          }
+        ]
+      }
+    ],
+    "alsoLabel": "Also",
+    "also": [
+      "AI agents",
+      "Agentic workflows",
+      "RAG",
+      "Vector search",
+      "Prompt engineering",
+      "STT / TTS",
+      "Webhooks",
+      "REST APIs",
+      "Supabase",
+      "MySQL",
+      "SQL",
+      "Java",
+      "Jenkins",
+      "Power BI",
+      "ETL pipelines"
+    ]
+  },
+  "education": {
+    "label": "Education",
+    "items": [
+      {
+        "degree": "B.Tech / B.E. Computer Science & Engineering",
+        "place": "Panimalar Engineering College, Chennai",
+        "dates": "2022 – 2025",
+        "grade": "CGPA 82.6"
+      },
+      {
+        "degree": "Diploma, Electrical & Electronics Engineering",
+        "place": "Cape Polytechnic College, Aralvoimozhi",
+        "dates": "2019 – 2022",
+        "grade": "CGPA 86.7"
+      }
+    ],
+    "areasTitle": "Relevant technical areas",
+    "areas": [
+      {
+        "name": "Artificial Intelligence",
+        "icon": "chip"
+      },
+      {
+        "name": "Large Language Models (LLMs)",
+        "icon": "chat"
+      },
+      {
+        "name": "Machine Learning",
+        "icon": "network"
+      },
+      {
+        "name": "Generative AI",
+        "icon": "sparkles"
+      },
+      {
+        "name": "Software Engineering",
+        "icon": "code"
+      }
+    ]
+  },
+  "contact": {
+    "label": "Contact",
+    "heading": "Got a process that should *run itself?*",
+    "text": "Tell me where your team loses hours. I'll design the agent, the workflow and the guardrails around it.",
+    "status": "Open to Work · Remote · Relocation · International",
+    "linksTitle": "Reach me directly",
+    "formTitle": "Send a message",
+    "topics": [
+      "Full-time role",
+      "Freelance project",
+      "AI automation consult",
+      "Something else"
+    ],
+    "messageHint": "What would you like to automate or build?",
+    "button": "Prepare message"
+  }
+}

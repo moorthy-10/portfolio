@@ -1,0 +1,7 @@
+---
+/* Text where *words* get the accent style. Everything is escaped by Astro. */
+interface Props { text: string; as?: 'accent' | 'serif' | 'em' }
+const { text, as = 'accent' } = Astro.props;
+const parts = text.split(/\*([^*]+)\*/);
+---
+{parts.map((p, i) => i % 2 === 0 ? p : as === 'em' ? <em>{p}</em> : <span class="serif" style={as === 'accent' ? 'color:var(--accent)' : undefined}>{p}</span>)}

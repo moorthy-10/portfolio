@@ -1,0 +1,6 @@
+---
+import { content, type BadgeId } from '../data/site';
+interface Props { type: BadgeId }
+const { type } = Astro.props;
+---
+{type !== 'none' && <span class={`badge ${type}`}>{content.impact.badges[type]}</span>}
